@@ -1,0 +1,27 @@
+services:
+  techkilla-backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: techkilla-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - DB_PATH=/app/data/techkilla.db
+    env_file:
+      - .env.example
+    volumes:
+      - techkilla_data:/app/data
+    networks:
+      - techkilla-net
+    restart: unless-stopped
+
+volumes:
+  techkilla_data:
+    driver: local
+
+networks:
+  techkilla-net:
+    driver: bridge
