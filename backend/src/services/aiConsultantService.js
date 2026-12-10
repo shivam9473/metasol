@@ -1,7 +1,7 @@
 const config = require('../config');
 
 /**
- * AI Consultant Service implementing TechKilla's S-K-I-L-A Methodology
+ * AI Consultant Service implementing Metasol's S-K-I-L-A Methodology
  * (Scope -> Knit -> Implement -> Launch -> Accelerate)
  */
 
@@ -122,8 +122,8 @@ function generateDeterministicScope({ clientName, email, companyName, domain, pr
 
 async function generateViaOpenAI(params) {
   const prompt = `
-You are the Chief AI Solutions Architect at TechKilla (an AI automation agency).
-Create a professional project scoping roadmap using the TechKilla SKILA methodology (Scope, Knit, Implement, Launch, Accelerate).
+You are the Chief AI Solutions Architect at Metasol (an AI automation agency).
+Create a professional project scoping roadmap using the Metasol SKILA methodology (Scope, Knit, Implement, Launch, Accelerate).
 Client: ${params.clientName} from ${params.companyName} (${params.domain})
 Problem: ${params.problem}
 Stage: ${params.stage}

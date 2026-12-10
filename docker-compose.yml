@@ -1,27 +1,27 @@
 services:
-  techkilla-backend:
+  metasol-backend:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    container_name: techkilla-backend
+    container_name: metasol-backend
     ports:
       - "5000:5000"
     environment:
       - NODE_ENV=production
       - PORT=5000
-      - DB_PATH=/app/data/techkilla.db
+      - DB_PATH=/app/data/metasol.db
     env_file:
       - .env.example
     volumes:
-      - techkilla_data:/app/data
+      - metasol_data:/app/data
     networks:
-      - techkilla-net
+      - metasol-net
     restart: unless-stopped
 
 volumes:
-  techkilla_data:
+  metasol_data:
     driver: local
 
 networks:
-  techkilla-net:
+  metasol-net:
     driver: bridge

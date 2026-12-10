@@ -1,9 +1,9 @@
-﻿# ==============================================================================
-# TechKilla AI - Production System Deployment Engine (PowerShell)
+# ==============================================================================
+# Metasol AI - Production System Deployment Engine (PowerShell)
 # ==============================================================================
 
 Write-Host "==================================================================" -ForegroundColor Cyan
-Write-Host "         TECHKILLA AI - ENTERPRISE PRODUCTION DEPLOYMENT          " -ForegroundColor Cyan
+Write-Host "         METASOL AI - ENTERPRISE PRODUCTION DEPLOYMENT          " -ForegroundColor Cyan
 Write-Host "==================================================================" -ForegroundColor Cyan
 
 $scriptRoot = Split-Path -Parent $MyInvocation.MyCommand.Definition
@@ -20,39 +20,39 @@ if (-not (Test-Path $envPath)) {
     @"
 NODE_ENV=production
 PORT=5000
-APP_NAME="TechKilla AI Automation Engine"
+APP_NAME="Metasol AI Automation Engine"
 APP_VERSION=1.0.0
 
-# ── Security Credentials ──
+# -- Security Credentials --
 JWT_SECRET=$jwtSecret
 JWT_EXPIRES_IN=24h
 ADMIN_API_KEY=$adminApiKey
-ADMIN_EMAIL=admin@techkilla.com
+ADMIN_EMAIL=admin@mettasolenergy.com
 ADMIN_INITIAL_PASSWORD=$adminPass
 
-# ── PostgreSQL Database ──
-POSTGRES_DB=techkilla_prod
-POSTGRES_USER=techkilla
+# -- PostgreSQL Database --
+POSTGRES_DB=metasol_prod
+POSTGRES_USER=metasol
 POSTGRES_PASSWORD=$postgresPass
-DATABASE_URL=postgresql://techkilla:${postgresPass}@postgres:5432/techkilla_prod
+DATABASE_URL=postgresql://metasol:${postgresPass}@postgres:5432/metasol_prod
 
-# ── Redis Cache ──
+# -- Redis Cache --
 REDIS_URL=redis://redis:6379/0
 
-# ── CORS Domain ──
-CORS_ORIGIN=https://techkilla.com
+# -- CORS Domain --
+CORS_ORIGIN=https://mettasolenergy.com
 
-# ── Rate Limiting ──
+# -- Rate Limiting --
 RATE_LIMIT_WINDOW_MS=900000
 RATE_LIMIT_MAX=100
 INQUIRY_RATE_LIMIT_MAX=10
 
-# ── Notifications ──
-NOTIFICATION_EMAIL=contact@techkilla.com
+# -- Notifications --
+NOTIFICATION_EMAIL=contact@mettasolenergy.com
 "@ | Out-File -FilePath $envPath -Encoding utf8
 
-    Write-Host "✓ Secure .env generated with cryptographic tokens." -ForegroundColor Green
-    Write-Host "  Admin Email:    admin@techkilla.com" -ForegroundColor Cyan
+    Write-Host "? Secure .env generated with cryptographic tokens." -ForegroundColor Green
+    Write-Host "  Admin Email:    admin@mettasolenergy.com" -ForegroundColor Cyan
     Write-Host "  Admin Password: $adminPass" -ForegroundColor Cyan
     Write-Host "  Admin API Key:  $adminApiKey" -ForegroundColor Cyan
 }
@@ -61,7 +61,7 @@ NOTIFICATION_EMAIL=contact@techkilla.com
 if (Get-Command docker -ErrorAction SilentlyContinue) {
     Write-Host "`n==> Docker detected! Starting production stack (Nginx + Backend + Postgres + Redis)..." -ForegroundColor Yellow
     docker compose -f docker-compose.prod.yml up -d --build
-    Write-Host "✓ TechKilla Production Stack running with Nginx reverse proxy!" -ForegroundColor Green
+    Write-Host "? Metasol Production Stack running with Nginx reverse proxy!" -ForegroundColor Green
     Write-Host "  Public Gateway: http://localhost:80" -ForegroundColor Cyan
     Write-Host "  Health Status:  http://localhost:80/api/v1/health" -ForegroundColor Cyan
 } else {
@@ -77,6 +77,6 @@ if (Get-Command docker -ErrorAction SilentlyContinue) {
     Write-Host "==> Running automated verification test suite..." -ForegroundColor Yellow
     npm test
 
-    Write-Host "`n🚀 Starting TechKilla Backend on http://localhost:5000..." -ForegroundColor Green
+    Write-Host "`n?? Starting Metasol Backend on http://localhost:5000..." -ForegroundColor Green
     npm start
 }

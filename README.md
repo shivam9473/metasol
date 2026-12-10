@@ -1,17 +1,17 @@
-# TechKilla - AI Automation Agency
+# Metasol - AI Automation Agency
 
-[![CI Pipeline](https://github.com/shivam9473/Techkilla/actions/workflows/ci.yml/badge.svg)](https://github.com/shivam9473/Techkilla/actions/workflows/ci.yml)
-[![CD Release](https://github.com/shivam9473/Techkilla/actions/workflows/cd.yml/badge.svg)](https://github.com/shivam9473/Techkilla/actions/workflows/cd.yml)
+[![CI Pipeline](https://github.com/shivam9473/Metasol/actions/workflows/ci.yml/badge.svg)](https://github.com/shivam9473/Metasol/actions/workflows/ci.yml)
+[![CD Release](https://github.com/shivam9473/Metasol/actions/workflows/cd.yml/badge.svg)](https://github.com/shivam9473/Metasol/actions/workflows/cd.yml)
 [![Node.js 22](https://img.shields.io/badge/Node.js-22%20LTS-green.svg)](https://nodejs.org/)
 [![License](https://img.shields.io/badge/License-ISC-blue.svg)](LICENSE)
 
-Simple systems for complicated businesses. TechKilla unites AI, automation, custom software, and interactive experiences, engineered around how teams operate.
+Simple systems for complicated businesses. Metasol unites AI, automation, custom software, and interactive experiences, engineered around how teams operate.
 
 ---
 
 ## 🚀 Overview
 
-TechKilla operates across two unified worlds:
+Metasol operates across two unified worlds:
 1. **World 01 · Systems (AI & Automation)**: AI Agents, autonomous workflow pipelines, document automation, and enterprise integrations.
 2. **World 02 · Experiences (Gaming & Interactive)**: Gamification engines, interactive digital platforms, and behavioral retention mechanics.
 
@@ -33,10 +33,10 @@ TechKilla operates across two unified worlds:
                         │  - Security Headers (HSTS, CSP, XFO)    │
                         │  - Static Asset Micro-caching           │
                         └────────────────────┬────────────────────┘
-                                             │ Internal Network (techkilla-internal)
+                                             │ Internal Network (metasol-internal)
                                              ▼
                         ┌─────────────────────────────────────────┐
-                        │     TechKilla Node.js Application       │
+                        │     Metasol Node.js Application       │
                         │  - Express.js (PID 1 dumb-init, non-root)│
                         │  - Zero Hardcoded Invariant Validation  │
                         │  - Lead Scoring & SKILA AI Engine       │
@@ -94,8 +94,8 @@ TechKilla operates across two unified worlds:
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/shivam9473/Techkilla.git
-cd Techkilla
+git clone https://github.com/shivam9473/Metasol.git
+cd Metasol
 
 # 2. Enter backend directory and install dependencies
 cd backend
@@ -163,18 +163,18 @@ The repository includes enterprise-grade GitHub Actions workflows:
 
 2. **Continuous Deployment (`.github/workflows/cd.yml`)**:
    - Triggers on merge to `main` or release tag.
-   - Builds multi-platform container images and publishes them to **GitHub Container Registry (GHCR)** at `ghcr.io/shivam9473/techkilla:latest`.
+   - Builds multi-platform container images and publishes them to **GitHub Container Registry (GHCR)** at `ghcr.io/shivam9473/metasol:latest`.
 
 ---
 
 ## 🔐 Admin Authentication
 
-- **Default Email**: `admin@techkilla.com`
+- **Default Email**: `admin@mettasolenergy.com`
 - **Default Password**: `admin123`
-- **Default API Key**: `techkilla-secret-admin-key-2026` (Pass via header `X-Api-Key: techkilla-secret-admin-key-2026`)
+- **Default API Key**: `metasol-secret-admin-key-2026` (Pass via header `X-Api-Key: metasol-secret-admin-key-2026`)
 
 ---
 
 ## 📄 License
 
-© 2026 TechKilla. All rights reserved.
+© 2026 Metasol. All rights reserved.

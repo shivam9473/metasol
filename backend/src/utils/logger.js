@@ -11,7 +11,7 @@ function logEvent({ level = 'INFO', message, traceId = '', step = '', latencyMs 
   if (isJsonLoggingEnabled()) {
     const payload = {
       timestamp,
-      service: process.env.SERVICE_NAME || 'techkilla-api',
+      service: process.env.SERVICE_NAME || 'metasol-api',
       level: normalizedLevel,
       trace_id: traceId,
       step,

@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # ==============================================================================
-# TechKilla AI - Production System Deployment Engine (Bash)
+# Metasol AI - Production System Deployment Engine (Bash)
 # ==============================================================================
 
 set -e
 
 echo "=================================================================="
-echo "         TECHKILLA AI - ENTERPRISE PRODUCTION DEPLOYMENT          "
+echo "         METASOL AI - ENTERPRISE PRODUCTION DEPLOYMENT          "
 echo "=================================================================="
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -23,27 +23,27 @@ if [ ! -f .env ]; then
     cat <<EOF > .env
 NODE_ENV=production
 PORT=5000
-APP_NAME="TechKilla AI Automation Engine"
+APP_NAME="Metasol AI Automation Engine"
 APP_VERSION=1.0.0
 
 # ── Security Credentials ──
 JWT_SECRET=${JWT_SECRET}
 JWT_EXPIRES_IN=24h
 ADMIN_API_KEY=${ADMIN_API_KEY}
-ADMIN_EMAIL=admin@techkilla.com
+ADMIN_EMAIL=admin@mettasolenergy.com
 ADMIN_INITIAL_PASSWORD=${ADMIN_PASS}
 
 # ── PostgreSQL Database ──
-POSTGRES_DB=techkilla_prod
-POSTGRES_USER=techkilla
+POSTGRES_DB=metasol_prod
+POSTGRES_USER=metasol
 POSTGRES_PASSWORD=${POSTGRES_PASS}
-DATABASE_URL=postgresql://techkilla:${POSTGRES_PASS}@postgres:5432/techkilla_prod
+DATABASE_URL=postgresql://metasol:${POSTGRES_PASS}@postgres:5432/metasol_prod
 
 # ── Redis Cache ──
 REDIS_URL=redis://redis:6379/0
 
 # ── CORS Domain ──
-CORS_ORIGIN=https://techkilla.com
+CORS_ORIGIN=https://mettasolenergy.com
 
 # ── Rate Limiting ──
 RATE_LIMIT_WINDOW_MS=900000
@@ -51,11 +51,11 @@ RATE_LIMIT_MAX=100
 INQUIRY_RATE_LIMIT_MAX=10
 
 # ── Notifications ──
-NOTIFICATION_EMAIL=contact@techkilla.com
+NOTIFICATION_EMAIL=contact@mettasolenergy.com
 EOF
 
     echo "✓ Secure .env generated with random credentials."
-    echo "  Admin Email:    admin@techkilla.com"
+    echo "  Admin Email:    admin@mettasolenergy.com"
     echo "  Admin Password: ${ADMIN_PASS}"
     echo "  Admin API Key:  ${ADMIN_API_KEY}"
 fi
@@ -64,7 +64,7 @@ fi
 if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
     echo "==> Starting production Docker stack (Nginx + Backend + Postgres + Redis)..."
     docker compose -f docker-compose.prod.yml up -d --build
-    echo "✓ TechKilla Production Stack running with Nginx reverse proxy!"
+    echo "✓ Metasol Production Stack running with Nginx reverse proxy!"
     echo "  Public Gateway: http://localhost:80"
     echo "  Health Status:  http://localhost:80/api/v1/health"
 else
@@ -76,6 +76,6 @@ else
     fi
     echo "==> Running automated verification tests..."
     npm test
-    echo "🚀 Starting TechKilla Backend on http://localhost:5000..."
+    echo "🚀 Starting Metasol Backend on http://localhost:5000..."
     npm start
 fi

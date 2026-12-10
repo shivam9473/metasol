@@ -49,7 +49,7 @@ app.use('/api', apiLimiter);
 // API Documentation / Info index
 app.get('/api', (req, res) => {
   res.json({
-    name: 'TechKilla AI Automation Agency Backend API',
+    name: 'Metasol AI Automation Agency Backend API',
     version: '1.0.0',
     documentation: '/api/v1/health',
     endpoints: {

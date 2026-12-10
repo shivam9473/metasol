@@ -1,5 +1,5 @@
 /**
- * Interactive Workflow Automation Engine for TechKilla Demos and Processing
+ * Interactive Workflow Automation Engine for Metasol Demos and Processing
  */
 
 function simulateDocumentTriage(text) {
@@ -40,8 +40,8 @@ function generateSmartAutoReply(inquiry) {
   const stage = inquiry.stage || 'your current stage';
 
   return {
-    subject: `TechKilla Architecture Assessment - Follow-up for ${inquiry.company || name}`,
-    draftBody: `Hi ${name},\n\nThank you for reaching out to TechKilla. We've reviewed your inquiry regarding "${problem}" (${stage}).\n\nOur team specializes in removing operational friction through custom AI agents, automated workflows, and robust software systems.\n\nWe have prepared an initial scoping framework for your review. Would you be open to a 20-minute architecture discovery call this week?\n\nBest regards,\nTechKilla Solutions Engineering\nhttps://techkilla.com`,
+    subject: `Metasol Architecture Assessment - Follow-up for ${inquiry.company || name}`,
+    draftBody: `Hi ${name},\n\nThank you for reaching out to Metasol. We've reviewed your inquiry regarding "${problem}" (${stage}).\n\nOur team specializes in removing operational friction through custom AI agents, automated workflows, and robust software systems.\n\nWe have prepared an initial scoping framework for your review. Would you be open to a 20-minute architecture discovery call this week?\n\nBest regards,\nMetasol Solutions Engineering\nhttps://mettasolenergy.com`,
     estimatedHumanReviewTimeSeconds: 15,
   };
 }

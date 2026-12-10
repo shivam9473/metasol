@@ -2,46 +2,46 @@ services:
   # ── 1. PostgreSQL Production Database ──
   postgres:
     image: postgres:16-alpine
-    container_name: techkilla-postgres
+    container_name: metasol-postgres
     restart: always
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-techkilla_prod}
-      POSTGRES_USER: ${POSTGRES_USER:-techkilla}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-techkilla_secure_prod_pass_2026}
+      POSTGRES_DB: ${POSTGRES_DB:-metasol_prod}
+      POSTGRES_USER: ${POSTGRES_USER:-metasol}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-metasol_secure_prod_pass_2026}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-techkilla} -d ${POSTGRES_DB:-techkilla_prod}"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-metasol} -d ${POSTGRES_DB:-metasol_prod}"]
       interval: 10s
       timeout: 5s
       retries: 5
     networks:
-      - techkilla-internal
+      - metasol-internal
 
   # ── 2. Redis Distributed Cache & Rate Limiting ──
   redis:
     image: redis:7-alpine
-    container_name: techkilla-redis
+    container_name: metasol-redis
     restart: always
     command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
     volumes:
       - redis_data:/data
     networks:
-      - techkilla-internal
+      - metasol-internal
 
-  # ── 3. TechKilla Node.js Application Backend ──
-  techkilla-backend:
+  # ── 3. Metasol Node.js Application Backend ──
+  metasol-backend:
     build:
       context: .
       dockerfile: backend/Dockerfile
-    container_name: techkilla-backend
+    container_name: metasol-backend
     restart: always
     environment:
       - NODE_ENV=production
       - PORT=5000
-      - DATABASE_URL=postgresql://${POSTGRES_USER:-techkilla}:${POSTGRES_PASSWORD:-techkilla_secure_prod_pass_2026}@postgres:5432/${POSTGRES_DB:-techkilla_prod}
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-metasol}:${POSTGRES_PASSWORD:-metasol_secure_prod_pass_2026}@postgres:5432/${POSTGRES_DB:-metasol_prod}
       - REDIS_URL=redis://redis:6379/0
-      - CORS_ORIGIN=${CORS_ORIGIN:-https://techkilla.com}
+      - CORS_ORIGIN=${CORS_ORIGIN:-https://mettasolenergy.com}
       - ADMIN_API_KEY=${ADMIN_API_KEY}
       - JWT_SECRET=${JWT_SECRET}
     env_file:
@@ -58,24 +58,24 @@ services:
       retries: 3
       start_period: 10s
     networks:
-      - techkilla-internal
+      - metasol-internal
 
   # ── 4. Nginx Production Reverse Proxy & SSL Gateway ──
   nginx:
     build:
       context: ./nginx
       dockerfile: Dockerfile
-    container_name: techkilla-nginx
+    container_name: metasol-nginx
     restart: always
     ports:
       - "80:80"
       - "443:443"
     depends_on:
-      techkilla-backend:
+      metasol-backend:
         condition: service_healthy
     networks:
-      - techkilla-internal
-      - techkilla-public
+      - metasol-internal
+      - metasol-public
 
 volumes:
   postgres_data:
@@ -84,7 +84,7 @@ volumes:
     driver: local
 
 networks:
-  techkilla-internal:
+  metasol-internal:
     internal: true
-  techkilla-public:
+  metasol-public:
     driver: bridge

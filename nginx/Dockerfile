@@ -4,7 +4,7 @@ FROM nginx:1.27-alpine
 RUN rm -f /etc/nginx/conf.d/default.conf
 
 # Copy production reverse proxy config
-COPY production.conf /etc/nginx/conf.d/techkilla.conf
+COPY production.conf /etc/nginx/conf.d/metasol.conf
 
 # Expose ports
 EXPOSE 80 443

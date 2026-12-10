@@ -1,5 +1,5 @@
 # ==============================================================================
-# TechKilla Backend - Production Multi-Stage Dockerfile
+# Metasol Backend - Production Multi-Stage Dockerfile
 # ==============================================================================
 
 # Stage 1: Build & Dependencies

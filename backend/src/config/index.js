@@ -11,25 +11,25 @@ const config = {
   nodeEnv,
   isProd,
   isTest,
-  appName: process.env.APP_NAME || 'TechKilla AI Automation Engine',
+  appName: process.env.APP_NAME || 'Metasol AI Automation Engine',
   appVersion: process.env.APP_VERSION || '1.0.0',
 
   // Security & Authentication (Configurable via ENV)
-  adminApiKey: process.env.ADMIN_API_KEY || (isProd ? '' : 'techkilla-dev-admin-key'),
-  adminEmail: (process.env.ADMIN_EMAIL || 'admin@techkilla.com').toLowerCase(),
+  adminApiKey: process.env.ADMIN_API_KEY || (isProd ? '' : 'metasol-dev-admin-key'),
+  adminEmail: (process.env.ADMIN_EMAIL || 'admin@mettasolenergy.com').toLowerCase(),
   adminInitialPassword: process.env.ADMIN_INITIAL_PASSWORD || (isProd ? '' : 'admin123'),
-  jwtSecret: process.env.JWT_SECRET || (isProd ? '' : 'techkilla-dev-jwt-secret-do-not-use-in-production-min32chars'),
+  jwtSecret: process.env.JWT_SECRET || (isProd ? '' : 'metasol-dev-jwt-secret-do-not-use-in-production-min32chars'),
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '24h',
 
   // Database (Dual Support: PostgreSQL or Native SQLite)
   databaseUrl: process.env.DATABASE_URL || '',
-  dbPath: process.env.DB_PATH || path.resolve(__dirname, '../../data/techkilla.db'),
+  dbPath: process.env.DB_PATH || path.resolve(__dirname, '../../data/metasol.db'),
 
   // Redis & Caching
   redisUrl: process.env.REDIS_URL || '',
 
   // CORS (Domain allowlist support)
-  corsOrigin: process.env.CORS_ORIGIN || (isProd ? 'https://techkilla.com' : '*'),
+  corsOrigin: process.env.CORS_ORIGIN || (isProd ? 'https://mettasolenergy.com' : '*'),
 
   // Rate Limiting
   rateLimitWindowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || '900000', 10), // 15 mins
@@ -43,7 +43,7 @@ const config = {
   openaiModel: process.env.OPENAI_MODEL || 'gpt-4o-mini',
 
   // Alerts & Notifications
-  notificationEmail: process.env.NOTIFICATION_EMAIL || 'contact@techkilla.com',
+  notificationEmail: process.env.NOTIFICATION_EMAIL || 'contact@mettasolenergy.com',
   notificationWebhookUrl: process.env.NOTIFICATION_WEBHOOK_URL || '',
   resendApiKey: process.env.RESEND_API_KEY || '',
 };
@@ -57,11 +57,11 @@ function validateProductionConfig() {
 
   const errors = [];
 
-  if (!config.jwtSecret || config.jwtSecret.length < 32 || config.jwtSecret.includes('techkilla-dev')) {
+  if (!config.jwtSecret || config.jwtSecret.length < 32 || config.jwtSecret.includes('metasol-dev')) {
     errors.push('FATAL: JWT_SECRET must be set to a secure, random string (min 32 characters) in production.');
   }
 
-  if (!config.adminApiKey || config.adminApiKey.includes('techkilla-dev')) {
+  if (!config.adminApiKey || config.adminApiKey.includes('metasol-dev')) {
     errors.push('FATAL: ADMIN_API_KEY must be explicitly set and cannot use development defaults in production.');
   }
 

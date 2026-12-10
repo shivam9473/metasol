@@ -28,13 +28,13 @@ after(async () => {
   await new Promise((resolve) => server.close(resolve));
 });
 
-describe('TechKilla Backend API Test Suite', () => {
+describe('Metasol Backend API Test Suite', () => {
   test('1. GET /api/v1/health should return 200 and healthy DB status', async () => {
     const res = await fetch(`${baseUrl}/api/v1/health`);
     assert.equal(res.status, 200);
     const data = await res.json();
     assert.equal(data.success, true);
-    assert.equal(data.service, 'TechKilla AI Automation Engine');
+    assert.equal(data.service, 'Metasol AI Automation Engine');
     assert.ok(data.database.status === 'healthy' || data.database.status === 'connected');
   });
 
@@ -117,7 +117,7 @@ describe('TechKilla Backend API Test Suite', () => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        email: 'admin@techkilla.com',
+        email: 'admin@mettasolenergy.com',
         password: 'admin123',
       }),
     });
@@ -190,7 +190,7 @@ describe('TechKilla Backend API Test Suite', () => {
     const res = await fetch(`${baseUrl}/api/v1/newsletter/subscribe`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: 'developer@techkilla.com' }),
+      body: JSON.stringify({ email: 'developer@mettasolenergy.com' }),
     });
 
     assert.equal(res.status, 201);

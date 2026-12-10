@@ -20,7 +20,7 @@ router.post('/subscribe', async (req, res, next) => {
         await db.run('UPDATE newsletter_subscribers SET is_active = 1 WHERE email = $1', [cleanEmail]);
         return res.json({ success: true, message: 'Subscription reactivated!' });
       }
-      return res.json({ success: true, message: 'You are already subscribed to TechKilla insights.' });
+      return res.json({ success: true, message: 'You are already subscribed to Metasol insights.' });
     }
 
     await db.run(`
@@ -30,7 +30,7 @@ router.post('/subscribe', async (req, res, next) => {
 
     return res.status(201).json({
       success: true,
-      message: 'Successfully subscribed to TechKilla insights & automation briefs.',
+      message: 'Successfully subscribed to Metasol insights & automation briefs.',
     });
   } catch (err) {
     next(err);
