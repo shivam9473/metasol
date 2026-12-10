@@ -11,8 +11,6 @@ const { errorHandler, notFoundHandler } = require('./middleware/errorHandler');
 // Route imports
 const healthRoutes = require('./routes/health.routes');
 const inquiryRoutes = require('./routes/inquiry.routes');
-const consultationRoutes = require('./routes/consultation.routes');
-const automationRoutes = require('./routes/automation.routes');
 const newsletterRoutes = require('./routes/newsletter.routes');
 const adminRoutes = require('./routes/admin.routes');
 
@@ -67,8 +65,6 @@ app.get('/api', (req, res) => {
 // Mount Routes
 app.use('/api/v1/health', healthRoutes);
 app.use('/api/v1/inquiries', inquiryRoutes);
-app.use('/api/v1/consultation', consultationRoutes);
-app.use('/api/v1/automation', automationRoutes);
 app.use('/api/v1/newsletter', newsletterRoutes);
 app.use('/api/v1/admin', adminRoutes);
 

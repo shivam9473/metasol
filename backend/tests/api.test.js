@@ -61,57 +61,7 @@ describe('Metasol Backend API Test Suite', () => {
     assert.equal(data.priority, 'HIGH');
   });
 
-  test('3. POST /api/v1/consultation/scope should generate SKILA 5-phase roadmap', async () => {
-    const payload = {
-      clientName: 'Rahul Verma',
-      email: 'rahul@nextgen.com',
-      companyName: 'NextGen Retail',
-      domain: 'E-commerce',
-      problem: 'Systems don\'t communicate',
-      stage: 'Improving an existing system',
-      details: 'Shopify, inventory ERP and warehouse systems are out of sync.',
-    };
-
-    const res = await fetch(`${baseUrl}/api/v1/consultation/scope`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    assert.equal(res.status, 201);
-    const data = await res.json();
-    assert.equal(data.success, true);
-    assert.ok(data.scope);
-    assert.equal(data.scope.skilaRoadmap.length, 5); // S, K, I, L, A
-    assert.equal(data.scope.skilaRoadmap[0].step, 'S');
-    assert.equal(data.scope.skilaRoadmap[1].step, 'K');
-    assert.equal(data.scope.skilaRoadmap[2].step, 'I');
-    assert.equal(data.scope.skilaRoadmap[3].step, 'L');
-    assert.equal(data.scope.skilaRoadmap[4].step, 'A');
-  });
-
-  test('4. POST /api/v1/automation/simulate should run document triage workflow', async () => {
-    const payload = {
-      workflowType: 'document_triage',
-      payload: {
-        text: 'URGENT: Database replication failed and production API is crashing!',
-      },
-    };
-
-    const res = await fetch(`${baseUrl}/api/v1/automation/simulate`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-
-    assert.equal(res.status, 200);
-    const data = await res.json();
-    assert.equal(data.success, true);
-    assert.equal(data.result.priority, 'Urgent');
-    assert.equal(data.result.category, 'System Incident');
-  });
-
-  test('5. POST /api/v1/admin/login and GET /api/v1/admin/stats', async () => {
+  test('3. POST /api/v1/admin/login and GET /api/v1/admin/stats', async () => {
     // 5a. Login
     const loginRes = await fetch(`${baseUrl}/api/v1/admin/login`, {
       method: 'POST',
