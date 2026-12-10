@@ -1,0 +1,90 @@
+services:
+  # ── 1. PostgreSQL Production Database ──
+  postgres:
+    image: postgres:16-alpine
+    container_name: techkilla-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-techkilla_prod}
+      POSTGRES_USER: ${POSTGRES_USER:-techkilla}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-techkilla_secure_prod_pass_2026}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-techkilla} -d ${POSTGRES_DB:-techkilla_prod}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - techkilla-internal
+
+  # ── 2. Redis Distributed Cache & Rate Limiting ──
+  redis:
+    image: redis:7-alpine
+    container_name: techkilla-redis
+    restart: always
+    command: redis-server --appendonly yes --maxmemory 256mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis_data:/data
+    networks:
+      - techkilla-internal
+
+  # ── 3. TechKilla Node.js Application Backend ──
+  techkilla-backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: techkilla-backend
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-techkilla}:${POSTGRES_PASSWORD:-techkilla_secure_prod_pass_2026}@postgres:5432/${POSTGRES_DB:-techkilla_prod}
+      - REDIS_URL=redis://redis:6379/0
+      - CORS_ORIGIN=${CORS_ORIGIN:-https://techkilla.com}
+      - ADMIN_API_KEY=${ADMIN_API_KEY}
+      - JWT_SECRET=${JWT_SECRET}
+    env_file:
+      - .env
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:5000/api/v1/health').then(r => r.ok ? process.exit(0) : process.exit(1)).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    networks:
+      - techkilla-internal
+
+  # ── 4. Nginx Production Reverse Proxy & SSL Gateway ──
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: techkilla-nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    depends_on:
+      techkilla-backend:
+        condition: service_healthy
+    networks:
+      - techkilla-internal
+      - techkilla-public
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+networks:
+  techkilla-internal:
+    internal: true
+  techkilla-public:
+    driver: bridge
