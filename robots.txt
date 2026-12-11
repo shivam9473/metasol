@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /api/v1/admin/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://mettasolenergy.com/sitemap.xml

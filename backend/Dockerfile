@@ -27,6 +27,8 @@ COPY --from=dependencies /app/node_modules ./node_modules
 COPY backend/package*.json ./
 COPY backend/src/ ./src/
 COPY index.html ./public/index.html
+COPY robots.txt ./public/robots.txt
+COPY sitemap.xml ./public/sitemap.xml
 
 # Ensure SQLite data directory exists and set ownership to unprivileged node user
 RUN mkdir -p ./data && chown -R node:node /app
