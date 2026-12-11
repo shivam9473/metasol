@@ -12,7 +12,7 @@ if (config.databaseUrl && (config.databaseUrl.startsWith('postgres://') || confi
   const { Pool } = require('pg');
   pgPool = new Pool({
     connectionString: config.databaseUrl,
-    ssl: config.isProd ? { rejectUnauthorized: false } : false,
+    ssl: (config.databaseUrl.includes('sslmode=require') || process.env.PG_SSL === 'true') ? { rejectUnauthorized: false } : false,
     max: 20,
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 5000,
