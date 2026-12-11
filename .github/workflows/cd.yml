@@ -15,7 +15,7 @@ jobs:
   build-and-push:
     name: Build & Publish Container Image (GHCR)
     runs-on: ubuntu-latest
-    if: github.repository == 'shivam9473/Techkilla'
+    if: github.repository == 'shivam9473/metasol'
 
     steps:
       - name: Checkout Code
@@ -59,6 +59,22 @@ jobs:
       - name: Deployment Notification
         run: |
           echo "=========================================================="
-          echo "✓ TechKilla Container Image Successfully Published to GHCR"
+          echo "✓ Metasol Container Image Successfully Published to GHCR"
           echo "  Image: ghcr.io/${{ github.repository }}:latest"
           echo "=========================================================="
+
+  deploy-aws:
+    name: Auto-Deploy to AWS EC2
+    runs-on: ubuntu-latest
+    if: github.repository == 'shivam9473/metasol' && github.ref == 'refs/heads/main'
+    steps:
+      - name: Deploy via SSH to AWS EC2
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.AWS_HOST }}
+          username: ubuntu
+          key: ${{ secrets.AWS_SSH_KEY }}
+          script: |
+            cd ~/metasol
+            git pull origin main
+            sudo docker compose -f docker-compose.prod.yml up -d --build
