@@ -22,17 +22,14 @@ RUN apk add --no-cache dumb-init
 ENV NODE_ENV=production
 ENV PORT=5000
 
-# Copy production dependencies, backend source, landing & service pages, and visual assets
+# Copy production dependencies, backend source, and landing page
 COPY --from=dependencies /app/node_modules ./node_modules
 COPY backend/package*.json ./
 COPY backend/src/ ./src/
-COPY backend/data/ ./data/
 COPY index.html ./public/index.html
-COPY service.html ./public/service.html
-COPY assets/ ./public/assets/
 
-# Set ownership to unprivileged node user
-RUN chown -R node:node /app
+# Ensure SQLite data directory exists and set ownership to unprivileged node user
+RUN mkdir -p ./data && chown -R node:node /app
 
 # Switch to non-root user
 USER node
