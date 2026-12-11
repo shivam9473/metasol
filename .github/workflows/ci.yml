@@ -61,6 +61,7 @@ jobs:
 
       - name: Validate Docker Compose Configurations
         run: |
+          cp -n .env.example .env || true
           docker compose -f docker-compose.yml config
           docker compose -f docker-compose.prod.yml config
 
@@ -70,7 +71,7 @@ jobs:
           context: .
           file: ./backend/Dockerfile
           push: false
-          tags: techkilla-backend:test
+          tags: metasol-backend:test
 
       - name: Build Docker Nginx Image
         uses: docker/build-push-action@v5
@@ -78,4 +79,4 @@ jobs:
           context: ./nginx
           file: ./nginx/Dockerfile
           push: false
-          tags: techkilla-nginx:test
+          tags: metasol-nginx:test
