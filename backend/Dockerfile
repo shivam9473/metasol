@@ -27,6 +27,7 @@ COPY --from=dependencies /app/node_modules ./node_modules
 COPY backend/package*.json ./
 COPY backend/src/ ./src/
 COPY index.html ./public/index.html
+COPY assets ./public/assets
 COPY robots.txt ./public/robots.txt
 COPY sitemap.xml ./public/sitemap.xml
 
